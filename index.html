@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#5243e4" />
+    <meta name="description" content="MY LIFE PLANNER — бесплатный планер: задачи, цели, привычки, проекты и финансы в одном месте. Работает без интернета." />
+    <meta name="application-name" content="MY LIFE PLANNER" />
+    <!-- iPhone и iPad: запуск с главного экрана как приложение -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Life Planner" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" />
+    <title>MY LIFE PLANNER PRO</title>
+    <script>
+      try {
+        var s = JSON.parse(localStorage.getItem('mlpp:data') || '{}');
+        var t = s && s.settings && s.settings.theme;
+        if (t === 'dark' || (t !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <style>
+      /* экран запуска — виден, пока загружается приложение */
+      #splash { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #f5f6fa; color: #161825; font-family: Manrope, system-ui, sans-serif; transition: opacity .3s; }
+      .dark #splash { background: #0f1019; color: #eceef4; }
+      #splash .mark { width: 76px; height: 76px; border-radius: 22px; background: linear-gradient(135deg, #6461f0, #4636c9); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 40px -8px rgba(82, 67, 228, .5); animation: splash-pop .6s ease-out both; }
+      #splash .name { font-weight: 800; letter-spacing: .02em; font-size: 15px; }
+      #splash .name b { color: #5243e4; }
+      @keyframes splash-pop { from { transform: scale(.8); opacity: 0; } to { transform: none; opacity: 1; } }
+    </style>
+  </head>
+  <body>
+    <div id="splash" aria-hidden="true">
+      <div class="mark"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9 17 20 6" /></svg></div>
+      <div class="name">MY LIFE <b>PLANNER</b></div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

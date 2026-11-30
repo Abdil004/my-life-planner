@@ -1,0 +1,31 @@
+{
+  "id": "./",
+  "name": "MY LIFE PLANNER PRO",
+  "short_name": "Life Planner",
+  "description": "Бесплатный планер: задачи, цели, привычки, проекты и финансы в одном месте. Работает без интернета.",
+  "lang": "ru",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#f5f6fa",
+  "theme_color": "#5243e4",
+  "categories": ["productivity", "lifestyle", "finance"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Новая задача", "short_name": "Задача", "url": "./#/tasks?new=1", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Календарь", "url": "./#/calendar", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "Привычки", "url": "./#/habits", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "screenshot-wide.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Главная страница на компьютере" },
+    { "src": "screenshot-narrow.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Задачи на телефоне" }
+  ]
+}
